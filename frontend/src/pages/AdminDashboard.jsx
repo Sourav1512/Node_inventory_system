@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-    FiBox, FiList, FiTruck, FiUsers, FiAlertCircle, 
+import {
+    FiBox, FiList, FiTruck, FiUsers, FiAlertCircle,
     FiUser, FiMail, FiPhone
 } from 'react-icons/fi';
 import api from '../services/api';
-import { 
+import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend
 } from 'recharts';
@@ -21,7 +21,7 @@ function AdminDashboard() {
             try {
                 const response = await api.get('/dashboard');
                 setData(response.data);
-                
+
                 // Fetch profile details
                 const profileResponse = await api.get('/staff/profile');
                 setProfile(profileResponse.data);
@@ -49,7 +49,7 @@ function AdminDashboard() {
             {profile && (
                 <div className="card border-0 shadow-sm rounded-4 mb-4" style={{ background: 'linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%)', color: 'white' }}>
                     <div className="card-body p-4 d-flex flex-column flex-md-row align-items-center">
-                        <div 
+                        <div
                             className="rounded-circle overflow-hidden border border-3 border-white shadow-sm mb-3 mb-md-0 me-md-4 flex-shrink-0 d-flex align-items-center justify-content-center"
                             style={{ width: '80px', height: '80px', backgroundColor: 'rgba(255,255,255,0.2)' }}
                         >
@@ -149,7 +149,7 @@ function AdminDashboard() {
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                                     <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b'}} />
                                     <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b'}} />
-                                    <RechartsTooltip 
+                                    <RechartsTooltip
                                         cursor={{fill: 'rgba(67, 97, 238, 0.05)'}}
                                         contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
                                     />
@@ -178,7 +178,7 @@ function AdminDashboard() {
                                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                         ))}
                                     </Pie>
-                                    <RechartsTooltip 
+                                    <RechartsTooltip
                                         contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
                                     />
                                     <Legend iconType="circle" />

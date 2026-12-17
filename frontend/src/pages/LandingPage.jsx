@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
-import { 
-    FiCheckCircle, FiBox, FiTrendingUp, FiBell, 
-    FiUsers, FiPieChart, FiFileText, FiMapPin, 
-    FiMail, FiPhone, FiGithub, FiTwitter, FiLinkedin 
+import {
+    FiCheckCircle, FiBox, FiTrendingUp, FiBell,
+    FiUsers, FiPieChart, FiFileText, FiMapPin,
+    FiMail, FiPhone, FiGithub, FiTwitter, FiLinkedin
 } from 'react-icons/fi';
 
 const LandingPage = () => {
@@ -88,9 +88,9 @@ const LandingPage = () => {
                         </div>
                         <div className="col-lg-6 position-relative text-center">
                             <div className="hero-blob position-absolute rounded-circle blur-3xl w-75 h-75 top-50 start-50 translate-middle" style={{backgroundColor: 'rgba(209, 18, 67, 0.08)'}}></div>
-                            <img 
-                                src="/hero-dashboard.png" 
-                                alt="Billing and Inventory software showcase" 
+                            <img
+                                src="/hero-dashboard.png"
+                                alt="Billing and Inventory software showcase"
                                 className="img-fluid rounded-4 position-relative z-2 hover-float transition-all"
                                 style={{ transform: 'perspective(1000px) rotateY(-5deg) rotateX(5deg)', maxHeight: '550px', objectFit: 'contain' }}
                             />
@@ -109,7 +109,7 @@ const LandingPage = () => {
                             StockFlow connects everything in one place, allowing you to focus on growing your business rather than fighting with spreadsheets.
                         </p>
                     </div>
-                    
+
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-3">
                             <div className="card h-100 border-0 shadow-sm rounded-4 text-center p-4 hover-lift">
@@ -220,7 +220,7 @@ const LandingPage = () => {
                         <h6 className="text-primary fw-bold text-uppercase tracking-wider">Simple Pricing</h6>
                         <h2 className="display-6 fw-bold text-dark">Subscription Plans</h2>
                         <p className="lead text-muted mx-auto" style={{maxWidth: '600px'}}>
-                            Transparent pricing formatted entirely in Indian Rupees (₹). Select the tier that matches your business scale.
+                            Transparent pricing formatted entirely in Indian Rupees (â‚¹). Select the tier that matches your business scale.
                         </p>
                     </div>
 
@@ -232,7 +232,7 @@ const LandingPage = () => {
                                     <h4 className="fw-bold text-dark mb-1">Basic Plan</h4>
                                     <p className="text-muted small mb-4">Perfect for small startups</p>
                                     <div className="display-4 fw-bold text-dark mb-4">
-                                        <span className="fs-3 text-muted">₹</span>2999<span className="fs-5 text-muted fw-normal">/yr</span>
+                                        <span className="fs-3 text-muted">â‚¹</span>2999<span className="fs-5 text-muted fw-normal">/yr</span>
                                     </div>
                                     <ul className="list-unstyled mb-5">
                                         <li className="mb-3 d-flex align-items-center">
@@ -263,7 +263,7 @@ const LandingPage = () => {
                                     <h4 className="fw-bold text-primary mb-1">Lifetime Plan</h4>
                                     <p className="text-muted small mb-4">Best value for enterprises</p>
                                     <div className="display-4 fw-bold text-dark mb-4">
-                                        <span className="fs-3 text-muted">₹</span>9999<span className="fs-5 text-muted fw-normal"> one-time</span>
+                                        <span className="fs-3 text-muted">â‚¹</span>9999<span className="fs-5 text-muted fw-normal"> one-time</span>
                                     </div>
                                     <ul className="list-unstyled mb-5">
                                         <li className="mb-3 d-flex align-items-center">
@@ -297,7 +297,7 @@ const LandingPage = () => {
                             <p className="text-muted mb-5 pe-lg-4">
                                 Have questions about our pricing plans, custom integrations, or robust technical logic? We'd love to hear from you. Drop us a line below.
                             </p>
-                            
+
                             <div className="d-flex mb-4">
                                 <div className="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm text-primary me-4" style={{width: '50px', height: '50px', flexShrink: 0}}>
                                     <FiMail size={20} />
@@ -307,7 +307,7 @@ const LandingPage = () => {
                                     <p className="text-muted small mb-0">contact@stockflow.com</p>
                                 </div>
                             </div>
-                            
+
                             <div className="d-flex mb-4">
                                 <div className="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm text-primary me-4" style={{width: '50px', height: '50px', flexShrink: 0}}>
                                     <FiPhone size={20} />
@@ -317,7 +317,7 @@ const LandingPage = () => {
                                     <p className="text-muted small mb-0">+91 98765 43210</p>
                                 </div>
                             </div>
-                            
+
                             <div className="d-flex">
                                 <div className="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm text-primary me-4" style={{width: '50px', height: '50px', flexShrink: 0}}>
                                     <FiMapPin size={20} />
@@ -328,7 +328,7 @@ const LandingPage = () => {
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div className="col-lg-7">
                             <div className="card border-0 shadow-sm rounded-4 p-4 p-md-5">
                                 {contactStatus === 'success' && (
@@ -345,19 +345,19 @@ const LandingPage = () => {
                                     <div className="row g-3">
                                         <div className="col-md-6 mb-3">
                                             <label className="form-label text-muted fw-semibold small">First Name</label>
-                                            <input type="text" className="form-control bg-light border-0 py-2" required placeholder="Sourav" 
+                                            <input type="text" className="form-control bg-light border-0 py-2" required placeholder="Sourav"
                                                 value={contactForm.first_name} onChange={e => setContactForm({...contactForm, first_name: e.target.value})}
                                             />
                                         </div>
                                         <div className="col-md-6 mb-3">
                                             <label className="form-label text-muted fw-semibold small">Last Name</label>
-                                            <input type="text" className="form-control bg-light border-0 py-2" required placeholder="Singh" 
+                                            <input type="text" className="form-control bg-light border-0 py-2" required placeholder="Singh"
                                                 value={contactForm.last_name} onChange={e => setContactForm({...contactForm, last_name: e.target.value})}
                                             />
                                         </div>
                                         <div className="col-12 mb-3">
                                             <label className="form-label text-muted fw-semibold small">Email Address</label>
-                                            <input type="email" className="form-control bg-light border-0 py-2" required placeholder="sourav@example.com" 
+                                            <input type="email" className="form-control bg-light border-0 py-2" required placeholder="sourav@example.com"
                                                 value={contactForm.email} onChange={e => setContactForm({...contactForm, email: e.target.value})}
                                             />
                                         </div>
@@ -398,7 +398,7 @@ const LandingPage = () => {
                                 <a href="#" className="text-white hover-primary transition-all"><FiGithub size={20}/></a>
                             </div>
                         </div>
-                        
+
                         <div className="col-lg-2 col-md-6 mb-4 mb-lg-0">
                             <h6 className="text-white fw-bold mb-4">Quick Links</h6>
                             <ul className="list-unstyled mb-0 list-gap-sm">
@@ -408,7 +408,7 @@ const LandingPage = () => {
                                 <li className="mb-2"><a href="#pricing" className="text-secondary text-decoration-none hover-white transition-all">Pricing</a></li>
                             </ul>
                         </div>
-                        
+
                         <div className="col-lg-2 col-md-6 mb-4 mb-lg-0">
                             <h6 className="text-white fw-bold mb-4">Support</h6>
                             <ul className="list-unstyled mb-0">
@@ -428,7 +428,7 @@ const LandingPage = () => {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div className="row align-items-center">
                         <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
                             <p className="text-secondary small mb-0">

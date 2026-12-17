@@ -23,8 +23,8 @@ function UserDashboard() {
         fetchProducts();
     }, []);
 
-    const filteredProducts = products.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    const filteredProducts = products.filter(p =>
+        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (p.category_name && p.category_name.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
@@ -73,16 +73,16 @@ function UserDashboard() {
                     <h5 className="fw-bold m-0"><FiBox className="me-2 text-primary" /> Product Availability</h5>
                     <div className="input-group" style={{maxWidth: '300px'}}>
                         <span className="input-group-text bg-white"><FiSearch /></span>
-                        <input 
-                            type="text" 
-                            className="form-control border-start-0 ps-0" 
-                            placeholder="Search products or categories..." 
+                        <input
+                            type="text"
+                            className="form-control border-start-0 ps-0"
+                            placeholder="Search products or categories..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                     </div>
                 </div>
-                
+
                 {loading ? (
                     <div className="text-center py-5"><div className="spinner-border text-primary"></div></div>
                 ) : (
@@ -103,7 +103,7 @@ function UserDashboard() {
                                         <td className="fw-semibold text-dark">{product.name}</td>
                                         <td><span className="badge bg-light text-dark border">{product.category_name || 'Uncategorized'}</span></td>
                                         <td className="fw-bold">{product.quantity}</td>
-                                        <td>₹{parseFloat(product.price).toFixed(2)}</td>
+                                        <td>â‚¹{parseFloat(product.price).toFixed(2)}</td>
                                         <td>
                                             {product.quantity > 10 ? (
                                                 <span className="badge badge-soft-success">In Stock</span>

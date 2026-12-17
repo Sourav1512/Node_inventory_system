@@ -7,7 +7,7 @@ function Stock() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    
+
     // Modal state
     const [showModal, setShowModal] = useState(false);
     const [actionType, setActionType] = useState('add');
@@ -64,7 +64,7 @@ function Stock() {
         }
     };
 
-    const filteredTransactions = transactions.filter(t => 
+    const filteredTransactions = transactions.filter(t =>
         t.product_name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
@@ -87,10 +87,10 @@ function Stock() {
                     <h5 className="fw-bold m-0">Recent Stock Transactions</h5>
                     <div className="input-group" style={{maxWidth: '300px'}}>
                         <span className="input-group-text bg-white"><FiSearch /></span>
-                        <input 
-                            type="text" 
-                            className="form-control border-start-0 ps-0" 
-                            placeholder="Search by product..." 
+                        <input
+                            type="text"
+                            className="form-control border-start-0 ps-0"
+                            placeholder="Search by product..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -153,7 +153,7 @@ function Stock() {
                                     </div>
                                     <div className="modal-body">
                                         {error && <div className="alert alert-danger py-2">{error}</div>}
-                                        
+
                                         <div className="mb-4 text-center">
                                             <span className={`display-1 ${actionType === 'add' ? 'text-success' : 'text-danger'}`} style={{opacity: 0.2}}>
                                                 {actionType === 'add' ? <FiPlus /> : <FiMinus />}
@@ -174,7 +174,7 @@ function Stock() {
                                         </div>
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Quantity to {actionType} *</label>
-                                            <input 
+                                            <input
                                                 type="number" className="form-control" required min="1"
                                                 value={formData.quantity}
                                                 onChange={(e) => setFormData({...formData, quantity: e.target.value})}

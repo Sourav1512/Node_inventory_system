@@ -11,4 +11,3 @@ pool.query('SELECT 1').then(() => {
   console.error('Database connection failed:', error.message);
   process.exit(1);
 });
-

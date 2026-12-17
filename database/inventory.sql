@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 
 -- Insert Default Admin User (password: admin123)
 -- The password hash is generated using PHP's password_hash('admin123', PASSWORD_BCRYPT)
-INSERT INTO users (staff_id, name, email, password, role, is_verified, setup_completed) VALUES 
+INSERT INTO users (staff_id, name, email, password, role, is_verified, setup_completed) VALUES
 ('ADM001', 'Admin', 'admin@example.com', '$2y$10$ec9xmvl5Uyyg6yWHH1I1N.vAN3PTca6vhcZNnkOKdnjM51ylskxky', 'admin', 1, 1);
 
 -- Public contact inbox used by the landing page

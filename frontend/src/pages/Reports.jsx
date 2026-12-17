@@ -28,11 +28,11 @@ function Reports() {
 
         // Extract headers
         const headers = Object.keys(data[0]);
-        
+
         // Build CSV string
         const csvRows = [
             headers.join(','), // Header row
-            ...data.map(row => 
+            ...data.map(row =>
                 headers.map(header => {
                     let cell = row[header] === null ? '' : row[header];
                     // Escape quotes and commas
@@ -45,7 +45,7 @@ function Reports() {
         const csvString = csvRows.join('\n');
         const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
-        
+
         const link = document.createElement("a");
         link.setAttribute("href", url);
         link.setAttribute("download", `${reportType}_report_${new Date().toISOString().split('T')[0]}.csv`);
@@ -58,18 +58,18 @@ function Reports() {
         <div>
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h4 className="fw-bold m-0"><FiPieChart className="me-2 text-primary" /> System Reports</h4>
-                
+
                 <div className="d-flex gap-2">
-                    <select 
-                        className="form-select w-auto" 
-                        value={reportType} 
+                    <select
+                        className="form-select w-auto"
+                        value={reportType}
                         onChange={(e) => setReportType(e.target.value)}
                     >
                         <option value="inventory">Inventory Valuation Report</option>
                         <option value="low-stock">Low Stock Alert Report</option>
                         <option value="purchases">Purchase History Report</option>
                     </select>
-                    
+
                     <button className="btn btn-outline-primary d-flex align-items-center gap-2" onClick={handleExportCSV} disabled={data.length === 0}>
                         <FiDownload /> Export CSV
                     </button>
@@ -99,9 +99,9 @@ function Reports() {
                                             <td className="fw-semibold text-dark">{item.name}</td>
                                             <td>{item.category || '-'}</td>
                                             <td>{item.supplier || '-'}</td>
-                                            <td>₹{parseFloat(item.price).toFixed(2)}</td>
+                                            <td>â‚¹{parseFloat(item.price).toFixed(2)}</td>
                                             <td>{item.quantity}</td>
-                                            <td className="text-end fw-bold">₹{parseFloat(item.total_value).toFixed(2)}</td>
+                                            <td className="text-end fw-bold">â‚¹{parseFloat(item.total_value).toFixed(2)}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -149,7 +149,7 @@ function Reports() {
                                             <td>{new Date(item.date).toLocaleDateString()}</td>
                                             <td className="fw-semibold text-dark">{item.supplier}</td>
                                             <td>{item.total_items} items</td>
-                                            <td className="text-end fw-bold text-primary">₹{parseFloat(item.total_amount).toFixed(2)}</td>
+                                            <td className="text-end fw-bold text-primary">â‚¹{parseFloat(item.total_amount).toFixed(2)}</td>
                                         </tr>
                                     ))}
                                 </tbody>

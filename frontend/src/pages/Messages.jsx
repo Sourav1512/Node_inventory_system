@@ -89,16 +89,16 @@ function Messages() {
                                         </td>
                                         <td className="text-end">
                                             {msg.status === 'unread' && (
-                                                <button 
-                                                    className="btn btn-sm btn-light text-success me-2" 
+                                                <button
+                                                    className="btn btn-sm btn-light text-success me-2"
                                                     title="Mark as Read"
                                                     onClick={() => handleMarkAsRead(msg.id)}
                                                 >
                                                     <FiCheck />
                                                 </button>
                                             )}
-                                            <button 
-                                                className="btn btn-sm btn-light text-danger" 
+                                            <button
+                                                className="btn btn-sm btn-light text-danger"
                                                 title="Delete Message"
                                                 onClick={() => handleDelete(msg.id)}
                                             >

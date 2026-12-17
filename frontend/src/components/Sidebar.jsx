@@ -1,8 +1,8 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import authService from '../services/auth';
-import { 
-    FiHome, FiBox, FiList, FiTruck, 
+import {
+    FiHome, FiBox, FiList, FiTruck,
     FiDatabase, FiShoppingCart, FiUsers, FiPieChart, FiUser, FiMail
 } from 'react-icons/fi';
 

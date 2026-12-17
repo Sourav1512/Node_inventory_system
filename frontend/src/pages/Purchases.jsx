@@ -7,7 +7,7 @@ function Purchases() {
     const [suppliers, setSuppliers] = useState([]);
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
-    
+
     // Form Modal State
     const [showModal, setShowModal] = useState(false);
     const [formData, setFormData] = useState({ supplier_id: '', items: [] });
@@ -54,9 +54,9 @@ function Purchases() {
             return;
         }
         setError('');
-        
+
         const selectedProduct = products.find(p => p.id == tempItem.product_id);
-        
+
         setFormData(prev => ({
             ...prev,
             items: [...prev.items, {
@@ -66,7 +66,7 @@ function Purchases() {
                 price: parseFloat(tempItem.price)
             }]
         }));
-        
+
         // Reset temp item
         setTempItem({ product_id: '', quantity: '', price: '' });
     };
@@ -133,7 +133,7 @@ function Purchases() {
                                     <tr key={purchase.id}>
                                         <td className="text-muted">{new Date(purchase.date).toLocaleString()}</td>
                                         <td className="fw-bold text-dark">{purchase.supplier_name || 'Unknown'}</td>
-                                        <td className="fw-semibold text-primary">₹{parseFloat(purchase.total_amount).toFixed(2)}</td>
+                                        <td className="fw-semibold text-primary">â‚¹{parseFloat(purchase.total_amount).toFixed(2)}</td>
                                         <td><span className="badge badge-soft-success">Completed</span></td>
                                     </tr>
                                 ))}
@@ -162,7 +162,7 @@ function Purchases() {
                                     </div>
                                     <div className="modal-body pb-0">
                                         {error && <div className="alert alert-danger py-2">{error}</div>}
-                                        
+
                                         <div className="mb-4">
                                             <label className="form-label text-muted fw-semibold">Supplier *</label>
                                             <select className="form-select" required
@@ -180,7 +180,7 @@ function Purchases() {
                                                 <div className="row g-2 align-items-end">
                                                     <div className="col-md-5">
                                                         <label className="form-label small text-muted mb-1">Product</label>
-                                                        <select className="form-select form-select-sm" 
+                                                        <select className="form-select form-select-sm"
                                                             value={tempItem.product_id}
                                                             onChange={(e) => {
                                                                 const pid = e.target.value;
@@ -194,14 +194,14 @@ function Purchases() {
                                                         </select>
                                                     </div>
                                                     <div className="col-md-3">
-                                                        <label className="form-label small text-muted mb-1">Cost / Unit (₹)</label>
-                                                        <input type="number" step="0.01" min="0" className="form-control form-control-sm" 
-                                                            value={tempItem.price} onChange={(e) => setTempItem({...tempItem, price: e.target.value})} 
+                                                        <label className="form-label small text-muted mb-1">Cost / Unit (â‚¹)</label>
+                                                        <input type="number" step="0.01" min="0" className="form-control form-control-sm"
+                                                            value={tempItem.price} onChange={(e) => setTempItem({...tempItem, price: e.target.value})}
                                                         />
                                                     </div>
                                                     <div className="col-md-2">
                                                         <label className="form-label small text-muted mb-1">Qty</label>
-                                                        <input type="number" min="1" className="form-control form-control-sm" 
+                                                        <input type="number" min="1" className="form-control form-control-sm"
                                                             value={tempItem.quantity} onChange={(e) => setTempItem({...tempItem, quantity: e.target.value})}
                                                         />
                                                     </div>
@@ -227,9 +227,9 @@ function Purchases() {
                                                     {formData.items.map((item, idx) => (
                                                         <tr key={idx}>
                                                             <td>{item.name}</td>
-                                                            <td>₹{item.price.toFixed(2)}</td>
+                                                            <td>â‚¹{item.price.toFixed(2)}</td>
                                                             <td>{item.quantity}</td>
-                                                            <td className="fw-bold">₹{(item.price * item.quantity).toFixed(2)}</td>
+                                                            <td className="fw-bold">â‚¹{(item.price * item.quantity).toFixed(2)}</td>
                                                             <td className="text-end">
                                                                 <button type="button" className="btn btn-sm text-danger p-0" onClick={() => removeItem(idx)}>Remove</button>
                                                             </td>
@@ -246,7 +246,7 @@ function Purchases() {
                                         <div>
                                             <strong className="text-muted text-uppercase small tracking-wide d-block">Total Purchase Cost</strong>
                                             <h4 className="m-0 text-primary fw-bold">
-                                                ₹{formData.items.reduce((acc, curr) => acc + (curr.price * curr.quantity), 0).toFixed(2)}
+                                                â‚¹{formData.items.reduce((acc, curr) => acc + (curr.price * curr.quantity), 0).toFixed(2)}
                                             </h4>
                                         </div>
                                         <div>

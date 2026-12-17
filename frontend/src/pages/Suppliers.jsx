@@ -6,7 +6,7 @@ function Suppliers() {
     const [suppliers, setSuppliers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    
+
     // Modal state
     const [showModal, setShowModal] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
@@ -77,7 +77,7 @@ function Suppliers() {
         }
     };
 
-    const filteredSuppliers = suppliers.filter(s => 
+    const filteredSuppliers = suppliers.filter(s =>
         s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (s.email && s.email.toLowerCase().includes(searchTerm.toLowerCase()))
     );
@@ -95,10 +95,10 @@ function Suppliers() {
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <div className="input-group" style={{maxWidth: '300px'}}>
                         <span className="input-group-text bg-white"><FiSearch /></span>
-                        <input 
-                            type="text" 
-                            className="form-control border-start-0 ps-0" 
-                            placeholder="Search suppliers..." 
+                        <input
+                            type="text"
+                            className="form-control border-start-0 ps-0"
+                            placeholder="Search suppliers..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -165,7 +165,7 @@ function Suppliers() {
                                         {error && <div className="alert alert-danger py-2">{error}</div>}
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Company Name *</label>
-                                            <input 
+                                            <input
                                                 type="text" className="form-control" required
                                                 value={currentSupplier.name}
                                                 onChange={(e) => setCurrentSupplier({...currentSupplier, name: e.target.value})}
@@ -174,7 +174,7 @@ function Suppliers() {
                                         <div className="row">
                                             <div className="col-md-6 mb-3">
                                                 <label className="form-label text-muted fw-semibold">Email Address</label>
-                                                <input 
+                                                <input
                                                     type="email" className="form-control"
                                                     value={currentSupplier.email}
                                                     onChange={(e) => setCurrentSupplier({...currentSupplier, email: e.target.value})}
@@ -182,7 +182,7 @@ function Suppliers() {
                                             </div>
                                             <div className="col-md-6 mb-3">
                                                 <label className="form-label text-muted fw-semibold">Phone Number</label>
-                                                <input 
+                                                <input
                                                     type="text" className="form-control"
                                                     value={currentSupplier.phone}
                                                     onChange={(e) => setCurrentSupplier({...currentSupplier, phone: e.target.value})}
@@ -191,7 +191,7 @@ function Suppliers() {
                                         </div>
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Physical Address</label>
-                                            <textarea 
+                                            <textarea
                                                 className="form-control" rows="2"
                                                 value={currentSupplier.address}
                                                 onChange={(e) => setCurrentSupplier({...currentSupplier, address: e.target.value})}

@@ -7,7 +7,7 @@ import { FiUser, FiPhone, FiMapPin, FiUpload } from 'react-icons/fi';
 function StaffProfileSetup() {
     const navigate = useNavigate();
     const user = authService.getCurrentUser();
-    
+
     const [formData, setFormData] = useState({
         name: user?.name || '',
         phone: '',
@@ -15,7 +15,7 @@ function StaffProfileSetup() {
     });
     const [photo, setPhoto] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(null);
-    
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
@@ -51,18 +51,18 @@ function StaffProfileSetup() {
             }
 
             const response = await api.post('/staff/setup', submitData);
-            
+
             setSuccess('Profile setup completed successfully! Redirecting...');
-            
+
             // Update local user object
             const updatedUser = { ...user, name: formData.name, setup_completed: true };
             localStorage.setItem('user', JSON.stringify({ user: updatedUser, token: authService.getToken() })); // Update cache
-            
+
             // Redirect to dashboard explicitly instead of profile, or just use /dashboard to rely on roles
             setTimeout(() => {
                 navigate('/dashboard', { replace: true });
             }, 1500);
-            
+
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to complete profile setup.');
         } finally {
@@ -88,7 +88,7 @@ function StaffProfileSetup() {
                                 {/* Profile Photo Upload */}
                                 <div className="text-center mb-4">
                                     <div className="position-relative d-inline-block">
-                                        <div 
+                                        <div
                                             className="rounded-circle bg-light border d-flex align-items-center justify-content-center overflow-hidden"
                                             style={{ width: '120px', height: '120px', margin: '0 auto' }}
                                         >
@@ -101,10 +101,10 @@ function StaffProfileSetup() {
                                         <label htmlFor="photoUpload" className="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0 shadow" style={{ width: '32px', height: '32px', padding: '0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                             <FiUpload />
                                         </label>
-                                        <input 
-                                            type="file" 
-                                            id="photoUpload" 
-                                            className="d-none" 
+                                        <input
+                                            type="file"
+                                            id="photoUpload"
+                                            className="d-none"
                                             accept="image/*"
                                             onChange={handlePhotoChange}
                                         />
@@ -116,12 +116,12 @@ function StaffProfileSetup() {
                                     <label className="form-label text-muted fw-semibold">Full Name *</label>
                                     <div className="input-group">
                                         <span className="input-group-text bg-light"><FiUser /></span>
-                                        <input 
-                                            type="text" 
-                                            className="form-control" 
-                                            value={formData.name} 
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={formData.name}
                                             onChange={(e) => setFormData({...formData, name: e.target.value})}
-                                            required 
+                                            required
                                         />
                                     </div>
                                 </div>
@@ -130,12 +130,12 @@ function StaffProfileSetup() {
                                     <label className="form-label text-muted fw-semibold">Phone Number *</label>
                                     <div className="input-group">
                                         <span className="input-group-text bg-light"><FiPhone /></span>
-                                        <input 
-                                            type="text" 
-                                            className="form-control" 
-                                            value={formData.phone} 
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={formData.phone}
                                             onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                                            required 
+                                            required
                                         />
                                     </div>
                                 </div>
@@ -144,19 +144,19 @@ function StaffProfileSetup() {
                                     <label className="form-label text-muted fw-semibold">Full Address *</label>
                                     <div className="input-group">
                                         <span className="input-group-text bg-light"><FiMapPin /></span>
-                                        <textarea 
-                                            className="form-control" 
+                                        <textarea
+                                            className="form-control"
                                             rows="3"
-                                            value={formData.address} 
+                                            value={formData.address}
                                             onChange={(e) => setFormData({...formData, address: e.target.value})}
-                                            required 
+                                            required
                                         ></textarea>
                                     </div>
                                 </div>
 
-                                <button 
-                                    type="submit" 
-                                    className="btn btn-primary w-100 py-2 fw-bold" 
+                                <button
+                                    type="submit"
+                                    className="btn btn-primary w-100 py-2 fw-bold"
                                     disabled={loading || success}
                                 >
                                     {loading ? (

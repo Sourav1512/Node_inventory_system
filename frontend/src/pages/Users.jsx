@@ -5,7 +5,7 @@ import { FiEdit2, FiTrash2, FiUsers, FiUserCheck, FiUserX } from 'react-icons/fi
 function Users() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
-    
+
     // Modal state
     const [showModal, setShowModal] = useState(false);
     const [currentUser, setCurrentUser] = useState({ id: '', name: '', role: 'staff', password: '' });
@@ -157,7 +157,7 @@ function Users() {
                                         </div>
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Name</label>
-                                            <input 
+                                            <input
                                                 type="text" className="form-control" required
                                                 value={currentUser.name}
                                                 onChange={(e) => setCurrentUser({...currentUser, name: e.target.value})}
@@ -174,7 +174,7 @@ function Users() {
                                         </div>
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">New Password (optional)</label>
-                                            <input 
+                                            <input
                                                 type="password" className="form-control" placeholder="Leave blank to keep current password"
                                                 value={currentUser.password}
                                                 onChange={(e) => setCurrentUser({...currentUser, password: e.target.value})}

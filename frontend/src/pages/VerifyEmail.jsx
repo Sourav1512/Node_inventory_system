@@ -7,10 +7,10 @@ function VerifyEmail() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const token = searchParams.get('token');
-    
+
     const [status, setStatus] = useState('verifying'); // verifying, success, error
     const [message, setMessage] = useState('Verifying your email address...');
-    
+
     const user = authService.getCurrentUser();
 
     useEffect(() => {
@@ -45,15 +45,15 @@ function VerifyEmail() {
             setMessage("You must be logged in to bypass.");
             return;
         }
-        
+
         // We simulate a backend verification by calling a generic profile update or just hacking the local storage.
         // For a true fix without a backend bypass route, let's just forcefully update local storage and redirect.
         setStatus('success');
         setMessage('Development Bypass: Account Verified!');
-        
+
         const updatedUser = { ...user, is_verified: true };
         localStorage.setItem('user', JSON.stringify({ user: updatedUser, token: authService.getToken() }));
-        
+
         setTimeout(() => {
             navigate('/staff/setup');
         }, 1000);
@@ -64,7 +64,7 @@ function VerifyEmail() {
             // Force re-login if we don't have a clean way to refresh the JWT in this demo
             const updatedUser = { ...user, is_verified: true };
             // Ensure we keep the token when updating local storage
-            localStorage.setItem('user', JSON.stringify({ user: updatedUser, token: authService.getToken() })); 
+            localStorage.setItem('user', JSON.stringify({ user: updatedUser, token: authService.getToken() }));
             navigate('/staff/setup');
         } else {
             navigate('/login');
@@ -75,14 +75,14 @@ function VerifyEmail() {
         <div className="auth-wrapper">
             <div className="auth-inner text-center">
                 <h3 className="fw-bold mb-4 text-primary">Email Verification</h3>
-                
+
                 {status === 'verifying' && (
                     <div className="py-4">
                         <div className="spinner-border text-primary mb-3"></div>
                         <p className="text-muted fw-semibold">{message}</p>
                     </div>
                 )}
-                
+
                 {status === 'pending_manual' && (
                     <div className="py-4">
                         <div className="mb-4">
@@ -90,10 +90,10 @@ function VerifyEmail() {
                         </div>
                         <h4 className="fw-bold mb-3">Verify Your Email</h4>
                         <p className="text-muted mb-4">
-                            We've sent a verification link to your registered email address. 
+                            We've sent a verification link to your registered email address.
                             Please click the link to activate your account.
                         </p>
-                        
+
                         <hr className="my-4"/>
                         <p className="text-muted small mb-2">Since we are in local development testing:</p>
                         <button className="btn btn-warning w-100 fw-bold" onClick={handleDevBypass}>
@@ -101,11 +101,11 @@ function VerifyEmail() {
                         </button>
                     </div>
                 )}
-                
+
                 {status === 'success' && (
                     <div className="py-4">
                         <div className="display-4 text-success mb-3">
-                            <i className="bi bi-check-circle-fill"></i>✓
+                            <i className="bi bi-check-circle-fill"></i>âœ“
                         </div>
                         <h5 className="text-success mb-3">Success!</h5>
                         <p className="text-muted mb-4">{message}</p>
@@ -114,11 +114,11 @@ function VerifyEmail() {
                         </button>
                     </div>
                 )}
-                
+
                 {status === 'error' && (
                     <div className="py-4">
                          <div className="display-4 text-danger mb-3">
-                            <i className="bi bi-x-circle-fill"></i>✗
+                            <i className="bi bi-x-circle-fill"></i>âœ—
                         </div>
                         <h5 className="text-danger mb-3">Verification Failed</h5>
                         <p className="text-muted mb-4">{message}</p>

@@ -31,7 +31,7 @@ const AuthGuard = ({ children }) => {
 
 const PublicRoute = ({ children }) => {
     const user = authService.getCurrentUser();
-    
+
     // Redirect logged in users to dashboard
     if (user) {
         return <Navigate to="/dashboard" replace />;
@@ -58,7 +58,7 @@ function App() {
 
         {/* Protected Routes */}
         <Route element={<AuthGuard><Layout /></AuthGuard>}>
-          
+
           {/* Default Dashboard Redirection Base for App */}
           <Route path="/dashboard" element={<DashboardRedirect />} />
 
@@ -76,11 +76,11 @@ function App() {
           {/* User Routes */}
           <Route path="/user/dashboard" element={<ProtectedRoute roles={['staff']}><UserDashboard /></ProtectedRoute>} />
           <Route path="/user/products" element={<ProtectedRoute roles={['staff']}><Products /></ProtectedRoute>} />
-          
+
           {/* Setup and Profile Routes */}
           <Route path="/staff/setup" element={<ProtectedRoute roles={['setup']}><StaffProfileSetup /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute roles={['admin', 'staff', 'profile']}><StaffProfile /></ProtectedRoute>} />
-          
+
         </Route>
 
         {/* Fallback */}

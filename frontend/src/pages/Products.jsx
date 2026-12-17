@@ -9,15 +9,15 @@ function Products() {
     const [suppliers, setSuppliers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    
+
     const user = authService.getCurrentUser();
     const isAdmin = user?.role === 'admin';
-    
+
     // Modal state
     const [showModal, setShowModal] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
-    const [currentProduct, setCurrentProduct] = useState({ 
-        id: '', name: '', category_id: '', supplier_id: '', price: '', quantity: '' 
+    const [currentProduct, setCurrentProduct] = useState({
+        id: '', name: '', category_id: '', supplier_id: '', price: '', quantity: ''
     });
     const [formLoading, setFormLoading] = useState(false);
     const [error, setError] = useState('');
@@ -95,8 +95,8 @@ function Products() {
         }
     };
 
-    const filteredProducts = products.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    const filteredProducts = products.filter(p =>
+        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (p.category_name && p.category_name.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
@@ -115,10 +115,10 @@ function Products() {
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <div className="input-group" style={{maxWidth: '300px'}}>
                         <span className="input-group-text bg-white"><FiSearch /></span>
-                        <input 
-                            type="text" 
-                            className="form-control border-start-0 ps-0" 
-                            placeholder="Search products..." 
+                        <input
+                            type="text"
+                            className="form-control border-start-0 ps-0"
+                            placeholder="Search products..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -146,7 +146,7 @@ function Products() {
                                         <td className="fw-semibold text-dark">{product.name}</td>
                                         <td>{product.category_name || '-'}</td>
                                         <td>{product.supplier_name || '-'}</td>
-                                        <td>₹{parseFloat(product.price).toFixed(2)}</td>
+                                        <td>â‚¹{parseFloat(product.price).toFixed(2)}</td>
                                         <td><span className={`badge ${product.quantity > 10 ? 'badge-soft-success' : 'badge-soft-danger'} fs-6`}>{product.quantity}</span></td>
                                         {isAdmin && (
                                             <td className="text-end">
@@ -185,20 +185,20 @@ function Products() {
                                     </div>
                                     <div className="modal-body pb-0">
                                         {error && <div className="alert alert-danger py-2">{error}</div>}
-                                        
+
                                         <div className="row g-3">
                                             <div className="col-md-12">
                                                 <label className="form-label text-muted fw-semibold">Product Name *</label>
-                                                <input 
+                                                <input
                                                     type="text" className="form-control" required
                                                     value={currentProduct.name}
                                                     onChange={(e) => setCurrentProduct({...currentProduct, name: e.target.value})}
                                                 />
                                             </div>
-                                            
+
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted fw-semibold">Category</label>
-                                                <select className="form-select" 
+                                                <select className="form-select"
                                                     value={currentProduct.category_id}
                                                     onChange={(e) => setCurrentProduct({...currentProduct, category_id: e.target.value})}
                                                 >
@@ -209,7 +209,7 @@ function Products() {
 
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted fw-semibold">Supplier</label>
-                                                <select className="form-select" 
+                                                <select className="form-select"
                                                     value={currentProduct.supplier_id}
                                                     onChange={(e) => setCurrentProduct({...currentProduct, supplier_id: e.target.value})}
                                                 >
@@ -219,17 +219,17 @@ function Products() {
                                             </div>
 
                                             <div className="col-md-6 mb-3">
-                                                <label className="form-label text-muted fw-semibold">Price per Unit (₹) *</label>
-                                                <input 
+                                                <label className="form-label text-muted fw-semibold">Price per Unit (â‚¹) *</label>
+                                                <input
                                                     type="number" step="0.01" min="0" className="form-control" required
                                                     value={currentProduct.price}
                                                     onChange={(e) => setCurrentProduct({...currentProduct, price: e.target.value})}
                                                 />
                                             </div>
-                                            
+
                                             <div className="col-md-6 mb-3">
                                                 <label className="form-label text-muted fw-semibold">Initial Quantity</label>
-                                                <input 
+                                                <input
                                                     type="number" className="form-control" min="0"
                                                     value={currentProduct.quantity}
                                                     disabled={isEditing} // usually stock is managed via Stock Manager after creation

@@ -44,11 +44,11 @@ function Register() {
                         <label className="form-label text-muted fw-semibold">Full Name</label>
                         <div className="input-group">
                             <span className="input-group-text bg-light border-end-0"><FiUser /></span>
-                            <input 
-                                type="text" 
-                                className="form-control border-start-0 ps-0" 
+                            <input
+                                type="text"
+                                className="form-control border-start-0 ps-0"
                                 value={name} onChange={(e)=>setName(e.target.value)}
-                                required 
+                                required
                                 placeholder="Sourav Singh"
                             />
                         </div>
@@ -57,11 +57,11 @@ function Register() {
                         <label className="form-label text-muted fw-semibold">Email Address</label>
                         <div className="input-group">
                             <span className="input-group-text bg-light border-end-0"><FiMail /></span>
-                            <input 
-                                type="email" 
-                                className="form-control border-start-0 ps-0" 
+                            <input
+                                type="email"
+                                className="form-control border-start-0 ps-0"
                                 value={email} onChange={(e)=>setEmail(e.target.value)}
-                                required 
+                                required
                                 placeholder="name@example.com"
                             />
                         </div>
@@ -70,12 +70,12 @@ function Register() {
                         <label className="form-label text-muted fw-semibold">Password</label>
                         <div className="input-group">
                             <span className="input-group-text bg-light border-end-0"><FiLock /></span>
-                            <input 
-                                type="password" 
-                                className="form-control border-start-0 ps-0" 
+                            <input
+                                type="password"
+                                className="form-control border-start-0 ps-0"
                                 value={password} onChange={(e)=>setPassword(e.target.value)}
-                                required 
-                                placeholder="••••••••"
+                                required
+                                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                             />
                         </div>
                     </div>

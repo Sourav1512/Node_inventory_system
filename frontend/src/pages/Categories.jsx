@@ -6,7 +6,7 @@ function Categories() {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    
+
     // Form Modal State
     const [showModal, setShowModal] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
@@ -78,7 +78,7 @@ function Categories() {
         }
     };
 
-    const filteredCategories = categories.filter(c => 
+    const filteredCategories = categories.filter(c =>
         c.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
@@ -95,10 +95,10 @@ function Categories() {
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <div className="input-group" style={{maxWidth: '300px'}}>
                         <span className="input-group-text bg-white"><FiSearch /></span>
-                        <input 
-                            type="text" 
-                            className="form-control border-start-0 ps-0" 
-                            placeholder="Search categories..." 
+                        <input
+                            type="text"
+                            className="form-control border-start-0 ps-0"
+                            placeholder="Search categories..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -161,9 +161,9 @@ function Categories() {
                                         {error && <div className="alert alert-danger py-2">{error}</div>}
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Category Name *</label>
-                                            <input 
-                                                type="text" 
-                                                className="form-control" 
+                                            <input
+                                                type="text"
+                                                className="form-control"
                                                 required
                                                 value={currentCategory.name}
                                                 onChange={(e) => setCurrentCategory({...currentCategory, name: e.target.value})}
@@ -171,8 +171,8 @@ function Categories() {
                                         </div>
                                         <div className="mb-3">
                                             <label className="form-label text-muted fw-semibold">Description</label>
-                                            <textarea 
-                                                className="form-control" 
+                                            <textarea
+                                                className="form-control"
                                                 rows="3"
                                                 value={currentCategory.description}
                                                 onChange={(e) => setCurrentCategory({...currentCategory, description: e.target.value})}

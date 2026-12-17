@@ -5,21 +5,21 @@ import { FiUser, FiMail, FiPhone, FiMapPin, FiHash, FiShield, FiUpload } from 'r
 
 function StaffProfile() {
     const user = authService.getCurrentUser();
-    
+
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-    
+
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
         address: '',
         password: ''
     });
-    
+
     const [photo, setPhoto] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(null);
-    
+
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
@@ -77,17 +77,17 @@ function StaffProfile() {
             }
 
             await api.post('/staff/profile', submitData);
-            
+
             setSuccess('Profile updated successfully!');
             setFormData(prev => ({...prev, password: ''}));
-            
+
             // Update local user name if changed
             if (user.name !== formData.name) {
                 const updatedUser = { ...user, name: formData.name };
                 localStorage.setItem('user', JSON.stringify({ user: updatedUser, token: authService.getToken() }));
                 window.dispatchEvent(new Event('storage')); // trigger update for other components
             }
-            
+
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to update profile.');
         } finally {
@@ -96,7 +96,7 @@ function StaffProfile() {
     };
 
     if (loading) return <div className="text-center py-5"><div className="spinner-border text-primary"></div></div>;
-    
+
     // Safety check against crashes if API fails and profile remains null
     if (!profile && error) return <div className="alert alert-danger m-4 text-center">{error}</div>;
 
@@ -114,7 +114,7 @@ function StaffProfile() {
                     <div className="card border-0 shadow-sm rounded-4 h-100">
                         <div className="card-body text-center p-4">
                             <div className="position-relative d-inline-block mb-3">
-                                <div 
+                                <div
                                     className="rounded-circle bg-light border d-flex align-items-center justify-content-center overflow-hidden mx-auto"
                                     style={{ width: '150px', height: '150px' }}
                                 >
@@ -129,12 +129,12 @@ function StaffProfile() {
                                 </label>
                                 <input type="file" id="profilePhoto" className="d-none" accept="image/*" onChange={handlePhotoChange} />
                             </div>
-                            
+
                             <h4 className="fw-bold text-dark">{profile?.name || user?.name}</h4>
                             <p className="text-muted fw-semibold mb-3">{profile?.role?.toUpperCase() || user?.role?.toUpperCase()}</p>
-                            
+
                             <hr className="my-3 border-light" />
-                            
+
                             <div className="d-flex align-items-center justify-content-start text-start mb-2 px-2">
                                 <div className="icon-box icon-blue me-3" style={{width: '40px', height:'40px', fontSize: '18px'}}><FiMail /></div>
                                 <div>
@@ -142,7 +142,7 @@ function StaffProfile() {
                                     <span className="fw-semibold">{profile?.email}</span>
                                 </div>
                             </div>
-                            
+
                             <div className="d-flex align-items-center justify-content-start text-start mb-2 px-2">
                                 <div className="icon-box icon-green me-3" style={{width: '40px', height:'40px', fontSize: '18px'}}><FiShield /></div>
                                 <div>
@@ -158,10 +158,10 @@ function StaffProfile() {
                     <div className="card border-0 shadow-sm rounded-4 h-100">
                         <div className="card-body p-4">
                             <h5 className="fw-bold mb-4 text-dark border-bottom pb-2">Edit Information</h5>
-                            
+
                             {error && <div className="alert alert-danger">{error}</div>}
                             {success && <div className="alert alert-success">{success}</div>}
-                            
+
                             <form onSubmit={handleSubmit}>
                                 <div className="row">
                                     <div className="col-md-6 mb-3">
@@ -171,7 +171,7 @@ function StaffProfile() {
                                             <input type="text" className="form-control" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                                         </div>
                                     </div>
-                                    
+
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label text-muted fw-semibold">Phone Number</label>
                                         <div className="input-group">
@@ -179,7 +179,7 @@ function StaffProfile() {
                                             <input type="text" className="form-control" required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
                                         </div>
                                     </div>
-                                    
+
                                     <div className="col-12 mb-3">
                                         <label className="form-label text-muted fw-semibold">Address</label>
                                         <div className="input-group">
