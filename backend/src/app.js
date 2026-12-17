@@ -10,7 +10,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp() {
   const app = express();
   app.use(helmet({ crossOriginResourcePolicy: false }));
-  app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }));
+  app.use(cors({
+    origin(origin, callback) {
+      const allowed = [
+        process.env.CORS_ORIGIN,
+        'http://localhost:5173',
+        'http://127.0.0.1:5173'
+      ].filter(Boolean);
+      callback(null, !origin || allowed.includes(origin));
+    }
+  }));
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use('/uploads', express.static(path.resolve(__dirname, '../../frontend/public/uploads')));
