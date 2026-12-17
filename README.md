@@ -128,6 +128,10 @@ Authenticated:
 
 Send authenticated requests with `Authorization: Bearer <token>`.
 
+## Screenshot
+
+![StockFlow dashboard](frontend/public/hero-dashboard.png)
+
 ## Tests
 
 The test suite can run without a live database for authentication middleware coverage:
