@@ -8,6 +8,6 @@ const app = createApp();
 pool.query('SELECT 1').then(() => {
   app.listen(port, () => console.log(`StockFlow API listening on http://localhost:${port}`));
 }).catch((error) => {
-  console.error('Database connection failed:', error.message);
+  console.error('Database connection failed:', error);
   process.exit(1);
 });
